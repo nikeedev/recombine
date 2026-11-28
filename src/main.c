@@ -6,8 +6,16 @@
 #define screenWidth 400
 #define screenHeight 320
 
-int main() {
-    InitWindow(screenWidth, screenHeight, ".-._.-. larry - no notes .-._.-.");
+int main(int argc, char** argv) {
+    char project_name[256] = "no project";
+    if (argc > 1) {
+        sprintf(project_name, "%s", argv[1]);
+    }    
+
+    char title[256] = "";
+    sprintf(title, "> recombine - %s <", project_name);
+
+    InitWindow(screenWidth, screenHeight, title);
     SetTargetFPS(60);
 
     // "JetBrains Mono Nerd Font" font
